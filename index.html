@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Emulator - Поисковик мобильных портов</title>
+    <style>
+        /* Базовые стили для бело-голубой темы */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8; /* Мягкий светлый фон с голубым оттенком */
+            color: #2c3e50; /* Темно-синий текст для отличной читаемости */
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* КРУТАЯ ОБЛОЖКА САЙТА (БАННЕР) */
+        .header-banner {
+            background: linear-gradient(135deg, #0088cc 0%, #0055ff 100%);
+            border-radius: 20px;
+            padding: 40px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0, 85, 255, 0.2);
+            margin-bottom: 35px;
+            position: relative;
+            overflow: hidden;
+        }
+        .header-banner::before {
+            content: "🎮 📱 🕹️";
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.1;
+            right: -10px;
+            bottom: -20px;
+        }
+        .header-banner h1 {
+            margin: 0;
+            font-size: 42px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 3px 6px rgba(0,0,0,0.15);
+        }
+        .header-banner .subtitle {
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* ПОИСКОВАЯ СТРОКА */
+        .search-box {
+            display: flex;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            border-radius: 50px;
+            overflow: hidden;
+            background: white;
+            padding: 5px;
+            margin-bottom: 35px;
+            border: 2px solid #e0e8f0;
+            transition: 0.3s;
+        }
+        .search-box:focus-within {
+            border-color: #0088cc;
+            box-shadow: 0 6px 20px rgba(0, 136, 208, 0.15);
+        }
+        .search-box input {
+            flex: 1;
+            padding: 15px 25px;
+            font-size: 16px;
+            border: none;
+            outline: none;
+            color: #333;
+        }
+        .search-box button {
+            padding: 15px 35px;
+            font-size: 16px;
+            border: none;
+            background-color: #0088cc;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: 0.2s;
+        }
+        .search-box button:hover {
+            background-color: #006699;
+        }
+
+        /* БЛОК ЖАНРОВ */
+        .genres-section {
+            background-color: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.03);
+            margin-bottom: 40px;
+            border: 1px solid #e6eef5;
+        }
+        .genres-section h3 {
+            margin-top: 0;
+            color: #0055ff;
+            font-size: 20px;
+            border-bottom: 2px solid #f0f4f8;
+            padding-bottom: 12px;
+        }
+        .genres-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .genre-item {
+            display: flex;
+            align-items: center;
+        }
+        .genre-item label {
+            display: flex;
+            align-items: center;
+            font-size: 15px;
+            cursor: pointer;
+            width: 100%;
+            padding: 8px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+        .genre-item label:hover {
+            background-color: #e6f0ff; /* Свечение жанра при наведении */
+            color: #0055ff;
+        }
+        .genre-item input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            accent-color: #0088cc; /* Голубые галочки */
+            cursor: pointer;
+        }
+
+        /* КАРТОЧКА РЕЗУЛЬТАТА ИГРЫ */
+        .results-section h2 {
+            color: #2c3e50;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.04);
+            border-top: 5px solid #0088cc; /* Голубая кайма сверху */
+            border: 1px solid #e6eef5;
+        }
+        .card h3 {
+            margin-top: 0;
+            color: #0055ff;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card ul {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0;
+        }
+        .card li {
+            margin-bottom: 12px;
+            font-size: 15px;
+            line-height: 1.5;
+            border-bottom: 1px dashed #f0f4f8;
+            padding-bottom: 8px;
+        }
+        .card li:last-child {
+            border-bottom: none;
+        }
+        .card strong {
+            color: #557799;
+            display: inline-block;
+            width: 200px;
+        }
+        .nested-list {
+            padding-left: 25px !important;
+            margin-top: 8px;
+        }
+        .nested-list li {
+            font-size: 14px;
+            color: #667788;
+            border: none;
+            padding-bottom: 4px;
+        }
+        .rating {
+            background-color: #fff9e6;
+            color: #ffaa00;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 1px solid #ffe699;
+        }
+
+        /* ОБЛАСТЬ ДЛЯ РЕАЛЬНЫХ СКРИНШОТОВ */
+        .gallery-title {
+            font-size: 16px;
+            color: #2c3e50;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .gallery {
+            background-color: #f4f8fc;
+            border: 2px dashed #b9d1ea;
+            padding: 40px 20px;
+            text-align: center;
+            border-radius: 12px;
+            color: #7799bb;
+            font-style: italic;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <div class="header-banner">
+        <h1>🚀 GAME EMULATOR 🕹️</h1>
+        <div class="subtitle">Ультимативный поисковик настоящих мобильных портов с ПК</div>
+    </div>
+
+    <div class="search-box">
+        <input type="text" placeholder="🔍 Введите название игры или характеристики...">
+        <button type="button">ИСКАТЬ</button>
+    </div>
+
+    <div class="genres-section">
+        <h3>💡 Выберите то, что ищете:</h3>
+        <div class="genres-grid">
+            <div class="genre-item"><label><input type="checkbox">💥 Шутеры (FPS/TPS)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🫣 Прятки (Hide and Seek)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🥷 Стелс (Stealth)</label></div>
+            <div class="genre-item"><label><input type="checkbox">⚔️ Слэшеры (Beat 'em up)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🪂 Королевская битва (Battle Royale)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🧩 Квесты (Point-and-Click)</label></div>
+            <div class="genre-item"><label><input type="checkbox">📖 Визуальные новеллы</label></div>
+            <div class="genre-item"><label><input type="checkbox">🚶 Симуляторы ходьбы</label></div>
+            <div class="genre-item"><label><input type="checkbox">💎 Инди-игры</label></div>
+            <div class="genre-item"><label><input type="checkbox">🛡️ Action-RPG</label></div>
+            <div class="genre-item"><label><input type="checkbox">⏳ Пошаговые (JRPG)</label></div>
+            <div class="genre-item"><label><input type="checkbox">♟️ Тактические / Партийные</label></div>
+            <div class="genre-item"><label><input type="checkbox">💀 Рогалики (Roguelike)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🏗️ Стратегии в реальном времени (RTS)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🗺️ Пошаговые стратегии (TBS)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🏢 Градостроительные / Экономические</label></div>
+            <div class="genre-item"><label><input type="checkbox">🌲 Симуляторы выживания (Survival)</label></div>
+            <div class="genre-item"><label><input type="checkbox">📦 Песочницы (Sandbox)</label></div>
+            <div class="genre-item"><label><input type="checkbox">✈️ Симуляторы техники</label></div>
+            <div class="genre-item"><label><input type="checkbox">🏃 Платформеры (2D/3D)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🌀 Пространственные головоломки</label></div>
+            <div class="genre-item"><label><input type="checkbox">🃏 Карточные игры / Настолки</label></div>
+            <div class="genre-item"><label><input type="checkbox">🎵 Музыкальные / Ритм-игры</label></div>
+            <div class="genre-item"><label><input type="checkbox">🏎️ Аркадные гонки</label></div>
+            <div class="genre-item"><label><input type="checkbox">🛞 Автосимуляторы</label></div>
+            <div class="genre-item"><label><input type="checkbox">⚽ Спортивные игры</label></div>
+            <div class="genre-item"><label><input type="checkbox">👻 Хорроры (Horror)</label></div>
+            <div class="genre-item"><label><input type="checkbox">🧠 Психологические триллеры</label></div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <h2>📋 Результаты поиска (Пример выдачи):</h2>
+        
+        <div class="card">
+            <h3>📱 GTA San Andreas (Mobile Port)</h3>
+            <ul>
+                <li><strong>📝 Описание:</strong> Официальный культовый порт легендарного экшена с ПК. Полностью адаптирован под сенсорные экраны, обновлена графика и тени.</li>
+                <li><strong>👨‍💻 Разработчик:</strong> Rockstar Games / War Drum Studios</li>
+                <li><strong>🏷️ Жанры игры:</strong> Шутеры (FPS/TPS), Песочницы (Sandbox), Автосимуляторы</li>
+                <li><strong>🌐 Интернет:</strong> Можно играть без интернета (Офлайн)</li>
+                <li><strong>👥 Мультиплеер (Сетевая):</strong> Нет (В официальном порте только синглплеер)
+                    <ul class="nested-list">
+                        <li>• 🔌 Локальная сеть: Нет</li>
+                        <li>• 📡 Точка доступа (без инета): Нет</li>
+                    </ul>
+                </li>
+                <li><strong>💰 Покупки (Донат):</strong> Полностью без доната (Платная игра один раз)</li>
+                <li><strong>⭐️ Оценка игры:</strong> <span class="rating">⭐ 4.7 / 5</span></li>
+            </ul>
+            
+            <div class="gallery-title">📸 Реальные кадры из игры:</div>
+            <div class="gallery">
+                🖼️ [ Сюда будут загружаться настоящие мобильные скриншоты с кнопками управления на экране ]
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
